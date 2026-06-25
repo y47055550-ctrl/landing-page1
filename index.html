@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر بركان الرياضي | Volcano Sport</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ستايل فاتورة تفاصيل الأوردر بعد ما الزبون يطلب */
+        .invoice-card {
+            display: none;
+            max-width: 600px;
+            margin: 30px auto;
+            background: #ffffff;
+            color: #333333;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 1px solid #e0e0e0;
+        }
+        .invoice-title {
+            font-size: 1.4rem;
+            color: #1b4332;
+            border-bottom: 2px solid #1b4332;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .invoice-table tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .invoice-table td {
+            padding: 12px 8px;
+            font-size: 1rem;
+        }
+        .invoice-table td.label {
+            font-weight: bold;
+            color: #1b4332;
+            width: 40%;
+            background-color: #f8f9fa;
+        }
+        .invoice-table td.value {
+            text-align: left;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <h1>VOLCANO <span>SPORT</span></h1>
+        <p>تشكيلة الصيف الرياضية - خامات مستوردة ضد الانكماش</p>
+    </header>
+
+    <main class="products-container" id="products-section">
+        <div class="product-card">
+            <div class="badge">الأكثر مبيعاً</div>
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500" alt="تيشيرت أسود">
+            <h3>تيشيرت بركان أسود حراري</h3>
+            <p class="price">350 جنيه <span>450 جنيه</span></p>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500" alt="تيشيرت أبيض">
+            <h3>تيشيرت جيم أبيض قطن</h3>
+            <p class="price">320 جنيه <span>400 جنيه</span></p>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500" alt="شورت رياضي">
+            <h3>شورت رياضي عازل للعرق</h3>
+            <p class="price">280 جنيه <span>350 جنيه</span></p>
+        </div>
+    </main>
+
+    <section class="order-section" id="form-section">
+        <h2>اطلب الآن (الدفع عند الاستلام)</h2>
+        
+        <form action="https://api.sheetmonkey.io/form/53qdsDJ28xdwBqnMhV41Ee" method="POST" class="order-form" id="orderForm">
+            
+            <label>اختر المنتج:</label>
+            <select name="Product" id="prodSelect" required>
+                <option value="" disabled selected>اضغط للاختيار...</option>
+                <option value="تيشيرت بركان أسود حراري">تيشيرت بركان أسود حراري - 350ج</option>
+                <option value="تيشيرت جيم أبيض قطن">تيشيرت جيم أبيض قطن - 320ج</option>
+                <option value="شورت رياضي عازل للعرق">شورت رياضي عازل للعرق - 280ج</option>
+            </select>
+
+            <label>المقاس:</label>
+            <select name="Size" id="sizeSelect" required>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+            </select>
+
+            <label>الاسم بالكامل:</label>
+            <input type="text" name="Name" id="nameInput" placeholder="اكتب اسمك الثلاثي" required>
+
+            <label>رقم التليفون:</label>
+            <input type="tel" name="Phone" id="phoneInput" placeholder="رقم الموبايل (واتساب)" required>
+
+            <label>العنوان بالتفصيل:</label>
+            <input type="text" name="Address" placeholder="المحافظة - المدينة" required>
+
+            <button type="submit" class="submit-btn">تأكيد الطلب وشحن مجاني 🚀</button>
+        </form>
+    </section>
+
+    <div class="invoice-card" id="invoiceCard">
+        <div class="invoice-title">تفاصيل الأوردر الحالي</div>
+        <table class="invoice-table">
+            <tr>
+                <td class="label">اسم العميل:</td>
+                <td class="value" id="invName"></td>
+            </tr>
+            <tr>
+                <td class="label">رقم الفون (واتساب):</td>
+                <td class="value" id="invPhone"></td>
+            </tr>
+            <tr>
+                <td class="label">المقاس المطلوب:</td>
+                <td class="value" id="invSize"></td>
+            </tr>
+            <tr>
+                <td class="label">تاريخ الطلب:</td>
+                <td class="value" id="invDate"></td>
+            </tr>
+            <tr>
+                <td class="label">حالة الدفع:</td>
+                <td class="value" style="color: #1b4332; font-weight: bold;">الدفع عند الاستلام (COD)</td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('nameInput').value;
+            const phone = document.getElementById('phoneInput').value;
+            const size = document.getElementById('sizeSelect').value;
+
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today  = new Date().toLocaleDateString("ar-EG", options);
+
+            document.getElementById('invName').innerText = name;
+            document.getElementById('invPhone').innerText = phone;
+            document.getElementById('invSize').innerText = size;
+            document.getElementById('invDate').innerText = today;
+
+            document.getElementById('products-section').style.display = 'none';
+            document.getElementById('form-section').style.display = 'none';
+            document.getElementById('main-header').style.display = 'none';
+            document.getElementById('invoiceCard').style.display = 'block';
+
+            fetch(this.action, {
+                method: 'POST',
+                body: new FormData(this)
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+body {
+    background-color: #121216;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(180px, #1a1a24, #121216);
+}
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+}
+header h1 span {
+    color: #ff3e3e;
+}
+header p {
+    color: #a0a0ab;
+    margin-top: 10px;
+}
+.products-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+.product-card {
+    background-color: #1a1a24;
+    border-radius: 12px;
+    width: 280px;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    border: 1px solid #2a2a3a;
+}
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.badge {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background-color: #ff3e3e;
+    color: white;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    border-radius: 5px;
+    font-weight: bold;
+}
+.price {
+    color: #ff3e3e;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+.price span {
+    color: #70707b;
+    text-decoration: line-through;
+    font-size: 0.9rem;
+    margin-right: 10px;
+}
+.order-section {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #1a1a24;
+    border-radius: 12px;
+    border: 1px solid #2a2a3a;
+}
+.order-section h2 {
+    text-align: center;
+    color: #ff3e3e;
+    margin-top: 0;
+}
+.order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.order-form label {
+    font-weight: bold;
+}
+.order-form input, .order-form select {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #3a3a4a;
+    background-color: #121216;
+    color: white;
+    font-size: 1rem;
+    direction: rtl !important;
+    text-align: right;
+}
+.submit-btn {
+    background-color: #ff3e3e;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.submit-btn:hover {
+    background-color: #e32626;
+}

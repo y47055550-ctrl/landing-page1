@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأوردرات | Volcano Dashboard</title>
+    <style>
+        body {
+            background-color: #121216;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #ff3e3e;
+            margin-bottom: 30px;
+        }
+        .orders-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .invoice-card {
+            background: #ffffff;
+            color: #333333;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 1px solid #e0e0e0;
+        }
+        .invoice-title {
+            font-size: 1.2rem;
+            color: #1b4332;
+            border-bottom: 2px solid #1b4332;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .invoice-table tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .invoice-table td {
+            padding: 10px 8px;
+            font-size: 0.95rem;
+        }
+        .invoice-table td.label {
+            font-weight: bold;
+            color: #1b4332;
+            width: 40%;
+            background-color: #f8f9fa;
+        }
+        .invoice-table td.value {
+            text-align: left;
+            font-weight: 500;
+        }
+        .loading {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #a0a0ab;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📦 لوحة إدارة الأوردرات الحالية</h1>
+
+    <div class="orders-list" id="ordersContainer">
+        <div class="loading">جاري تحميل الأوردرات من الجوجل شيت...</div>
+    </div>
+
+    <script>
+        const SHEET_API_URL = "https://sheetdb.io/api/v1/g1zn7uwf5ttwx";
+
+        async function fetchOrders() {
+            try {
+                const response = await fetch(SHEET_API_URL);
+                const data = await response.json();
+                
+                const container = document.getElementById('ordersContainer');
+                container.innerHTML = '';
+
+                if(data.length === 0) {
+                    container.innerHTML = '<div class="loading">لا توجد أوردرات حتى الآن.</div>';
+                    return;
+                }
+
+                data.forEach((order, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'invoice-card';
+                    card.innerHTML = `
+                        <div class="invoice-title">أوردر رقم #${index + 1} - ${order.Product || 'منتج غير محدد'}</div>
+                        <table class="invoice-table">
+                            <tr>
+                                <td class="label">اسم العميل:</td>
+                                <td class="value">${order.Name || 'بدون اسم'}</td>
+                            </tr>
+                            <tr>
+                                <td class="label">رقم الفون (واتساب):</td>
+                                <td class="value">${order.Phone || 'بدون رقم'}</td>
+                            </tr>
+                            <tr>
+                                <td class="label">المقاس المطلوب:</td>
+                                <td class="value">${order.Size || '—'}</td>
+                            </tr>
+                            <tr>
+                                <td class="label">العنوان:</td>
+                                <td class="value">${order.Address || '—'}</td>
+                            </tr>
+                            <tr>
+                                <td class="label">حالة الدفع:</td>
+                                <td class="value" style="color: #1b4332; font-weight: bold;">الدفع عند الاستلام (COD)</td>
+                            </tr>
+                        </table>
+                    `;
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                document.getElementById('ordersContainer').innerHTML = '<div class="loading" style="color:red;">حدث خطأ أثناء تحميل البيانات! تأكد من ربط الـ API صح.</div>';
+            }
+        }
+
+        fetchOrders();
+    </script>
+</body>
+</html>
